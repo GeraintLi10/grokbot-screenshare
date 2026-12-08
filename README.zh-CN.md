@@ -58,8 +58,8 @@ Grok Voice 的实时语音表现力非常惊艳，自然、有温度、像真人
 需要 Node.js `22+`（已在 Node `26` 验证通过）：
 
 ```bash
-git clone https://github.com/GeraintLi10/liora.git
-cd liora
+git clone https://github.com/GeraintLi10/grokbot-screenshare.git
+cd grokbot-screenshare
 npm install
 npm run build
 npm start

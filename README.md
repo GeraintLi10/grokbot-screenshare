@@ -79,8 +79,8 @@ flowchart LR
 **Prerequisites:** Node.js `22+` (tested on Node `26`).
 
 ```bash
-git clone https://github.com/GeraintLi10/liora.git
-cd liora
+git clone https://github.com/GeraintLi10/grokbot-screenshare.git
+cd grokbot-screenshare
 npm install
 npm run build
 npm start
