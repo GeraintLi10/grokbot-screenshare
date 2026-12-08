@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070b" />
+  <title>Liora</title>
+</head>
+<body data-state="idle">
+  <!-- Full Desktop Companion Window -->
+  <div id="app-shell" class="app-shell">
+    <!-- Custom minimal draggable header -->
+    <header class="top-bar">
+      <span class="brand" aria-label="Liora">LIORA</span>
+
+      <div id="alert-banner" class="alert-banner" role="alert" aria-live="assertive" hidden>
+        <span class="alert-dot" aria-hidden="true"></span>
+        <span id="alert-text">Cannot reach Liora · Reconnecting…</span>
+      </div>
+
+      <div class="header-actions">
+        <button
+          id="screen-btn"
+          class="icon-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Screen Companion"
+          title="Screen Companion"
+          data-i18n-title="screenShareTitle"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="13" rx="2.5" />
+            <line x1="8" y1="20.5" x2="16" y2="20.5" />
+            <line x1="12" y1="17" x2="12" y2="20.5" />
+          </svg>
+          <span class="screen-live-dot" aria-hidden="true"></span>
+        </button>
+
+        <button
+          id="float-btn"
+          class="icon-btn desktop-only"
+          type="button"
+          aria-label="Switch to Floating Orb"
+          title="Switch to Floating Orb"
+          data-i18n-title="floatOrbTitle"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5" />
+            <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+
+        <button
+          id="settings-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Settings"
+          title="Settings"
+          data-i18n-title="settingsTitle"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+
+        <span class="win-sep desktop-only" aria-hidden="true"></span>
+
+        <button
+          id="win-min-btn"
+          class="icon-btn icon-btn-win desktop-only"
+          type="button"
+          aria-label="Minimize"
+          title="Minimize"
+          data-i18n-title="minimizeTitle"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+
+        <button
+          id="win-close-btn"
+          class="icon-btn icon-btn-win icon-btn-close desktop-only"
+          type="button"
+          aria-label="Close"
+          title="Close"
+          data-i18n-title="closeTitle"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main voice stage -->
+    <main class="voice-stage">
+      <!-- Serene luminous living orb / custom avatar centerpiece -->
+      <div class="orb-stage">
+        <div id="orb-glow" class="orb-glow" aria-hidden="true"></div>
+        <canvas id="orb-canvas" class="orb-canvas" width="280" height="280" aria-hidden="true"></canvas>
+        <div class="custom-avatar-frame" aria-hidden="true">
+          <img id="main-avatar-img" class="custom-avatar-img" alt="Liora" draggable="false" />
+        </div>
+      </div>
+
+      <!-- Clean single status line -->
+      <div class="status-line" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text" class="status-text">Idle · Tap to talk</span>
+      </div>
+
+      <!-- Subtle pill shown ONLY when Screen Share + Call are both active -->
+      <button id="ask-screen-btn" class="ask-screen-pill" type="button" hidden>
+        <span class="ask-screen-dot" aria-hidden="true"></span>
+        <span id="ask-screen-label" data-i18n="askScreen">Look at screen</span>
+      </button>
+
+      <!-- Bold on-demand volume bars (hidden when idle) -->
+      <div id="bars-wrap" class="bars-wrap" aria-hidden="true">
+        <canvas id="bars-canvas" width="264" height="36"></canvas>
+      </div>
+
+      <!-- Optional compact scrollable dual-speaker subtitles (OFF by default) -->
+      <section
+        id="subtitle-area"
+        class="subtitle-area is-hidden is-empty"
+        aria-live="polite"
+        aria-label="Live Subtitles"
+      >
+        <div id="subtitle-scroll" class="subtitle-scroll"></div>
+      </section>
+
+      <!-- Tactile control dock -->
+      <div class="control-dock">
+        <div class="dock-spacer" aria-hidden="true"></div>
+
+        <div class="dock-item dock-primary">
+          <button
+            id="call-btn"
+            class="call-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Start Talking"
+          >
+            <span class="call-icon call-icon-mic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2.5" width="6" height="11.5" rx="3" />
+                <path d="M5 10.5a7 7 0 0 0 14 0" />
+                <line x1="12" y1="17.5" x2="12" y2="21.5" />
+                <line x1="8.5" y1="21.5" x2="15.5" y2="21.5" />
+              </svg>
+            </span>
+            <span class="call-icon call-icon-stop" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2.5" />
+              </svg>
+            </span>
+          </button>
+          <span id="call-label" class="dock-label dock-label-primary">Start Talking</span>
+        </div>
+
+        <div class="dock-item">
+          <button
+            id="subtitle-btn"
+            class="secondary-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Subtitles"
+            title="Subtitles"
+            data-i18n-title="subtitles"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <line x1="7" y1="12" x2="13" y2="12" />
+              <line x1="15.5" y1="12" x2="17" y2="12" />
+              <line x1="7" y1="15.5" x2="10.5" y2="15.5" />
+              <line x1="13" y1="15.5" x2="17" y2="15.5" />
+            </svg>
+          </button>
+          <span class="dock-label" data-i18n="subtitles">Subtitles</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Pure Transparent Floating Companion Orb Mode (132x132) -->
+  <div id="floating-shell" class="floating-shell" aria-label="Liora Floating Orb">
+    <div class="floating-drag-ring" title="Drag Orb" data-i18n-title="dragOrbTitle"></div>
+    <div class="floating-dock-handle" aria-hidden="true"></div>
+    <button
+      id="floating-orb-btn"
+      class="floating-orb-btn"
+      type="button"
+      aria-label="Click to Start / End Call"
+      title="Click to Start / End Call"
+      data-i18n-title="orbCallTitle"
+    >
+      <canvas id="floating-orb-canvas" class="floating-orb-canvas" width="96" height="96"></canvas>
+      <img id="floating-avatar-img" class="floating-avatar-img" alt="Liora" draggable="false" />
+    </button>
+
+    <!-- Micro-controls revealed on hover -->
+    <button
+      id="floating-expand-btn"
+      class="floating-micro-btn floating-micro-top"
+      type="button"
+      aria-label="Expand Window"
+      title="Expand Window"
+      data-i18n-title="expandWindowTitle"
+    >
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    </button>
+
+    <button
+      id="floating-screen-btn"
+      class="floating-micro-btn floating-micro-bottom"
+      type="button"
+      aria-pressed="false"
+      aria-label="Screen Companion"
+      title="Screen Companion"
+      data-i18n-title="screenShareTitle"
+    >
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="4" width="19" height="13" rx="2.5" />
+        <line x1="8" y1="20.5" x2="16" y2="20.5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings Slide-Over Drawer (3 Clean Tabs) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside
+      id="settings-drawer"
+      class="settings-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+    >
+      <div class="drawer-header">
+        <h2 id="drawer-title" class="drawer-title" data-i18n="drawerTitle">Settings</h2>
+        <button id="drawer-close-btn" class="icon-btn icon-btn-sm" type="button" aria-label="Close" data-i18n-title="closeTitle">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 3-Tab Segmented Bar -->
+      <div class="drawer-tabs" role="tablist" aria-label="Settings Sections">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="connect" data-i18n="tabConnect">Connection &amp; Voice</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="persona" data-i18n="tabPersona">Persona</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="memory" data-i18n="tabMemory">Memory</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="drawer-hint" class="drawer-hint" hidden></div>
+
+        <!-- TAB 1: Connection & Voice (100% xAI) -->
+        <div id="tab-connect" class="tab-panel">
+          <!-- Language Switcher -->
+          <section class="drawer-section">
+            <div class="section-heading" data-i18n="langHeading">Language / 语言</div>
+            <div class="lang-toggle-row" role="radiogroup" aria-label="Language">
+              <button type="button" class="segment-btn is-selected" data-ui-lang="en">English</button>
+              <button type="button" class="segment-btn" data-ui-lang="zh">中文</button>
+            </div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-row-head">
+              <span class="section-heading" data-i18n="xaiKeyHeading">xAI API Key</span>
+              <span id="xai-status-badge" class="status-badge">Not set</span>
+            </div>
+            <div class="key-row">
+              <input
+                id="xai-key-input"
+                type="password"
+                class="field-input field-mono"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste xAI API Key (xai-…)"
+              />
+              <button id="xai-save-btn" class="btn-primary" type="button" data-i18n="btnSaveConnect">Save &amp; Connect</button>
+              <button id="xai-clear-btn" class="btn-ghost" type="button" hidden data-i18n="btnClear">Clear</button>
+            </div>
+            <div id="xai-feedback" class="inline-feedback"></div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-row-head">
+              <span class="section-heading" data-i18n="voicesHeading">xAI Voices</span>
+              <span id="voice-active-label" class="section-sub">liora</span>
+            </div>
+            <div id="voice-grid" class="voice-grid"></div>
+
+            <div class="custom-voice-row">
+              <input
+                id="custom-voice-input"
+                type="text"
+                class="field-input"
+                autocomplete="off"
+                placeholder="Custom voice name (if xAI adds new ones)"
+                data-i18n-placeholder="customVoicePlaceholder"
+              />
+              <button id="custom-voice-btn" class="btn-secondary" type="button" data-i18n="btnApply">Apply</button>
+            </div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-heading" data-i18n="bargeHeading">Barge-in &amp; Audio</div>
+            <div class="segment-stack" role="radiogroup" aria-label="Barge-in Mode">
+              <button type="button" class="segment-btn" data-barge-mode="standard" data-i18n="bargeStandard">Standard (Speakers)</button>
+              <button type="button" class="segment-btn" data-barge-mode="headset" data-i18n="bargeHeadset">Headset (High sensitivity)</button>
+              <button type="button" class="segment-btn" data-barge-mode="server_only" data-i18n="bargeServerOnly">Server VAD only</button>
+            </div>
+            <p id="barge-in-desc" class="section-note"></p>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-heading" data-i18n="screenCadenceHeading">Screen Companion Cadence</div>
+            <div class="segment-stack" role="radiogroup" aria-label="Screen Companion Cadence">
+              <button type="button" class="segment-btn" data-screen-interval="1" data-i18n="screenCadence1">Real-time (Every 1s · Recommended)</button>
+              <button type="button" class="segment-btn" data-screen-interval="2" data-i18n="screenCadence2">Fast (Every 2s)</button>
+              <button type="button" class="segment-btn" data-screen-interval="5" data-i18n="screenCadence5">Balanced (Every 5s)</button>
+              <button type="button" class="segment-btn" data-screen-interval="10" data-i18n="screenCadence10">Saver (Every 10s)</button>
+              <button type="button" class="segment-btn" data-screen-interval="0" data-i18n="screenCadence0">Manual only (Click "Look at screen")</button>
+            </div>
+            <p class="section-note" data-i18n="screenCadenceNote">Unchanged screens are automatically skipped at zero extra cost.</p>
+          </section>
+        </div>
+
+        <!-- TAB 2: Custom Avatar & Persona -->
+        <div id="tab-persona" class="tab-panel" hidden>
+          <section class="drawer-section">
+            <div class="section-row-head">
+              <span class="section-heading" data-i18n="avatarHeading">Custom Avatar</span>
+              <span id="avatar-status-badge" class="status-badge">Minimal Orb</span>
+            </div>
+            <div class="avatar-upload-row">
+              <div id="avatar-preview-wrap" class="avatar-preview-wrap">
+                <img id="avatar-preview-img" class="avatar-preview-img" alt="Liora Avatar Preview" hidden />
+                <span id="avatar-preview-orb" class="avatar-preview-orb" aria-hidden="true"></span>
+              </div>
+              <div class="avatar-upload-actions">
+                <input id="avatar-file-input" type="file" accept="image/*" hidden />
+                <button id="avatar-upload-btn" class="btn-secondary" type="button" data-i18n="btnUploadImage">Upload Image</button>
+                <button id="avatar-reset-btn" class="btn-ghost" type="button" hidden data-i18n="btnResetOrb">Reset to Orb</button>
+              </div>
+            </div>
+            <div id="avatar-feedback" class="inline-feedback"></div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-row-head">
+              <span class="section-heading" data-i18n="personaHeading">System Prompt / Persona</span>
+              <span id="persona-badge" class="status-badge">Default</span>
+            </div>
+            <textarea
+              id="persona-editor"
+              class="persona-editor"
+              rows="14"
+              spellcheck="false"
+              placeholder="Edit Liora's persona and speaking style…"
+              data-i18n-placeholder="personaPlaceholder"
+            ></textarea>
+            <div class="action-row">
+              <button id="persona-save-btn" class="btn-primary" type="button" data-i18n="btnSavePersona">Save Persona</button>
+              <button id="persona-reset-btn" class="btn-ghost" type="button" data-i18n="btnResetDefault">Reset Default</button>
+            </div>
+            <div id="persona-feedback" class="inline-feedback"></div>
+          </section>
+        </div>
+
+        <!-- TAB 3: Encrypted Local Memory -->
+        <div id="tab-memory" class="tab-panel" hidden>
+          <div class="memory-banner">
+            <div class="memory-banner-text" data-i18n="memoryBanner">Encrypted locally (AES-256-GCM) · Silent background compression (every 20 turns or on hangup; raw transcripts deleted).</div>
+            <div class="memory-banner-meta"><span data-i18n="memoryPendingLabel">Pending turns:</span> <strong id="memory-pending-count">0</strong></div>
+          </div>
+
+          <section class="drawer-section">
+            <div class="section-heading" data-i18n="profileHeading">Long-Term Profile</div>
+            <div id="memory-profile-list" class="memory-list"></div>
+            <div class="profile-add-row">
+              <input id="profile-key-input" type="text" class="field-input field-sm" placeholder="Key (e.g. Name)" data-i18n-placeholder="profileKeyPlaceholder" />
+              <input id="profile-val-input" type="text" class="field-input" placeholder="Value (e.g. Alex)" data-i18n-placeholder="profileValPlaceholder" />
+              <button id="profile-add-btn" class="btn-secondary" type="button" data-i18n="btnAdd">+ Add</button>
+            </div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="section-heading" data-i18n="summariesHeading">Conversation Summaries</div>
+            <div id="memory-summary-list" class="memory-list"></div>
+          </section>
+
+          <section class="drawer-section">
+            <div class="action-row">
+              <button id="memory-compress-btn" class="btn-secondary" type="button" data-i18n="btnCompressNow">Compress Now</button>
+              <button id="memory-clear-btn" class="btn-danger" type="button" data-i18n="btnClearMemory">Clear All Memory</button>
+            </div>
+            <div id="memory-feedback" class="inline-feedback"></div>
+          </section>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

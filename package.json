@@ -1,0 +1,32 @@
+{
+  "name": "liora-voice-shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight local-first multi-provider real-time voice shell for Liora (Grok, OpenAI, Mock, and roadmap providers).",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/adapters",
+    "packages/server",
+    "packages/web",
+    "packages/desktop"
+  ],
+  "scripts": {
+    "build:core": "npm -w @liora/core run build",
+    "build:adapters": "npm -w @liora/adapters run build",
+    "build:server": "npm -w @liora/server run build",
+    "build:web": "npm -w @liora/web run build",
+    "build": "npm run build:core && npm run build:adapters && npm run build:server && npm run build:web",
+    "desktop": "npm --workspace @liora/desktop start",
+    "start": "npm --workspace @liora/desktop start",
+    "start:server": "node packages/server/dist/index.js",
+    "dev:server": "npm -w @liora/server run build && node packages/server/dist/index.js",
+    "dev:web": "npm -w @liora/web run dev",
+    "test": "npm -w @liora/adapters run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.2"
+  }
+}

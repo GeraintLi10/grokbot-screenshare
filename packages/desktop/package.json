@@ -1,0 +1,70 @@
+{
+  "name": "@liora/desktop",
+  "version": "0.1.0",
+  "description": "Liora — Local-First xAI Grok Voice Desktop Companion",
+  "author": "Liora Contributors",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "node -e \"console.log('desktop ready')\"",
+    "bundle:server": "node scripts/bundle-server.mjs",
+    "dist:win": "npm run bundle:server && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.liora.desktop",
+    "productName": "Liora",
+    "electronVersion": "35.7.5",
+    "npmRebuild": false,
+    "directories": {
+      "output": "../../release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bundle/server.mjs",
+        "to": "app-server/server.mjs"
+      },
+      {
+        "from": "../web/dist",
+        "to": "web-dist"
+      },
+      {
+        "from": "../../config/persona.example.md",
+        "to": "config/persona.example.md"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Liora"
+    }
+  }
+}

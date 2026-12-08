@@ -1,0 +1,28 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Private user persona, stored API config, local memory & private assets
+private/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+release/
+packages/desktop/bundle/
+*.tsbuildinfo
+
+# Audio & local database files
+*.wav
+*.pcm
+*.mp3
+*.db
+*.sqlite
+*.sqlite3
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
